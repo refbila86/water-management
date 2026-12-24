@@ -1,0 +1,2 @@
+package mz.co.water.entity.enums;
+public enum InvoiceItemTypeEnum{CONSUMPTION,CONTRACT,INFRACTION,MATERIAL,EXTRA,INSTALLMENT,LATE_FEE,RECONNECTION}

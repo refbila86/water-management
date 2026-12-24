@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui"
+	template="template.xhtml">
+
+	<ui:param name="pageTitle" value="Factura" />
+	<ui:param name="pageSubtitle" value="Impressão de factura" />
+	<ui:param name="activePage" value="invoices" />
+
+	<ui:define name="content">
+		<h:outputStylesheet library="css" name="app.css" />
+		<style type="text/css">
+		/* <![CDATA[ */
+			.print-actions{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+			.print-actions button,.print-actions .ui-button{border-radius:10px}
+			.print-btn{background:#1e7d32;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+			.print-btn:hover{background:#166534}
+			.invoice{background:#fff;max-width:1050px;margin:auto;padding:28px;border-radius:12px;box-shadow:0 2px 10px rgba(15,23,42,.08)}
+			.invoice h1{background:#17365D;color:#fff;text-align:center;padding:14px;margin:0;letter-spacing:2px}
+			.center{text-align:center}
+			.section{background:#17365D;color:#fff;font-weight:bold;padding:8px;margin-top:18px}
+			table.grid{width:100%;border-collapse:collapse}
+			table.grid th{background:#4472C4;color:#fff;padding:8px}
+			table.grid td{border:1px solid #cfd8e3;padding:8px;text-align:center}
+			.total{display:flex;justify-content:space-between;background:#17365D;color:#fff;padding:14px;font-size:20px;font-weight:bold;margin-top:18px}
+			@media print{
+				.print-actions{display:none !important}
+				.invoice{box-shadow:none;padding:0;max-width:none}
+			}
+		/* ]]> */
+		</style>
+
+		<div class="print-actions no-print">
+			<p:button value="Voltar" icon="pi pi-arrow-left" outcome="invoices" />
+			<button type="button" class="print-btn" onclick="window.print()">Imprimir / PDF</button>
+		</div>
+
+		<h:panelGroup rendered="#{empty invoiceBean.entity}">
+			<div class="card" style="background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(15,23,42,.08)">
+				<h3 style="margin-top:0;color:#b91c1c">Factura não encontrada</h3>
+				<p>Não foi possível carregar a factura para impressão. Volte à lista e tente novamente.</p>
+				<p:button value="Voltar às facturas" outcome="invoices" />
+			</div>
+		</h:panelGroup>
+
+		<h:panelGroup rendered="#{not empty invoiceBean.entity}">
+		<div class="invoice">
+			<h1>ÁGUAS MACUÁCUA</h1>
+			<p class="center">
+				<i>Bairro de Phafene – Maluana | Moçambique</i><br />
+				NUIT: 101 625 974 | Contactos: 84 45 59 109 / 86 45 59 109
+			</p>
+
+			<div class="section">DADOS DA FACTURA / CLIENTE</div>
+			<p>
+				<b>Mês:</b> #{invoiceBean.entity.monthName} &#160; <b>Ano:</b> #{invoiceBean.entity.year}
+				&#160; <b>N.º factura:</b> #{invoiceBean.entity.invoiceNumber}
+				&#160; <b>Emissão:</b> #{invoiceBean.entity.issueDate}
+				&#160; <b>Vencimento:</b> #{invoiceBean.entity.dueDate}<br />
+				<b>Cliente:</b> #{invoiceBean.entity.connection.customer.name}
+				&#160; <b>N.º cliente:</b> #{invoiceBean.entity.connection.customer.customerNumber}<br />
+				<b>Ligação:</b> #{invoiceBean.entity.connection.connectionNumber}
+				&#160; <b>Zona:</b> #{invoiceBean.entity.connection.zone.name}
+				&#160; <b>Local:</b> #{invoiceBean.entity.connection.zone.location}
+			</p>
+
+			<div class="section">LEITURA E COBRANÇA DE CONSUMO</div>
+			<table class="grid">
+				<tr>
+					<th>Leitura anterior</th>
+					<th>Leitura actual</th>
+					<th>Consumo (m³)</th>
+					<th>Preço unitário (MT)</th>
+					<th>Mínimo facturável (m³)</th>
+					<th>Valor consumo (MT)</th>
+				</tr>
+				<tr>
+					<td>#{invoiceBean.entity.previousReading}</td>
+					<td>#{invoiceBean.entity.currentReading}</td>
+					<td>#{invoiceBean.entity.consumption}</td>
+					<td>#{invoiceBean.entity.unitPrice}</td>
+					<td>#{invoiceBean.entity.minimumBillable}</td>
+					<td>#{invoiceBean.entity.consumptionAmount}</td>
+				</tr>
+			</table>
+
+			<div class="section">DETALHE / OUTROS ENCARGOS</div>
+			<table class="grid">
+				<tr>
+					<th>Tipo</th>
+					<th>Descrição</th>
+					<th>Quantidade</th>
+					<th>Preço</th>
+					<th>Valor (MT)</th>
+				</tr>
+				<ui:repeat value="#{invoiceBean.entity.items}" var="item">
+					<tr>
+						<td>#{item.type}</td>
+						<td>#{item.description}</td>
+						<td>#{item.quantity}</td>
+						<td>#{item.unitPrice}</td>
+						<td>#{item.amount}</td>
+					</tr>
+				</ui:repeat>
+			</table>
+
+			<div class="total">
+				<span>VALOR TOTAL DA FACTURA</span>
+				<span>
+					<h:outputText value="#{invoiceBean.entity.totalAmount}">
+						<f:convertNumber pattern="#,##0.00 MT" />
+					</h:outputText>
+				</span>
+			</div>
+
+			<p>
+				<b>Pago:</b> #{invoiceBean.entity.paidAmount} MT
+				&#160; <b>Saldo:</b> #{invoiceBean.entity.balance} MT
+				&#160; <b>Estado:</b> #{invoiceBean.entity.status}
+			</p>
+
+			<div class="section">INFORMAÇÕES E CONDIÇÕES</div>
+			<ol>
+				<li>Apresentar esta Nota de Cobrança no acto do pagamento.</li>
+				<li>Não esbanje, não ofereça e nem venda água ao vizinho.</li>
+				<li>Pague dentro do período. Em caso de atraso poderá ser acrescida multa de 20% do valor.</li>
+				<li>Taxa mínima de 0 a 5 m³ devido às despesas de manutenção da rede, conforme tarifa vigente.</li>
+			</ol>
+			<p class="center"><i>Operador: #{invoiceBean.entity.createdBy.name}</i></p>
+		</div>
+		</h:panelGroup>
+	</ui:define>
+</ui:composition>

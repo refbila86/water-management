@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui"
+	template="template.xhtml">
+
+	<ui:param name="pageTitle" value="Clientes" />
+	<ui:param name="pageSubtitle" value="Registo de cliente" />
+	<ui:param name="activePage" value="customers" />
+
+	<ui:define name="content">
+		<style type="text/css">
+/* <![CDATA[ */
+.page-hero {
+	background: linear-gradient(135deg, #0b2a4a, #1d6fb8);
+	color: #fff;
+	border-radius: 16px;
+	padding: 26px 28px;
+	margin-bottom: 18px;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	flex-wrap: wrap;
+	box-shadow: 0 8px 22px rgba(11, 42, 74, .28)
+}
+
+.page-hero .hero-icon {
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+	flex: none;
+	background: rgba(255, 255, 255, .16);
+	border: 1px solid rgba(255, 255, 255, .25);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 32px
+}
+
+.page-hero h2 {
+	margin: 0;
+	font-size: 27px
+}
+
+.page-hero p {
+	margin: 5px 0 0;
+	color: #bfdbfe;
+	font-size: 14px
+}
+
+.form-card {
+	background: #fff;
+	border-radius: 16px;
+	padding: 26px 28px;
+	box-shadow: 0 3px 14px rgba(15, 23, 42, .09)
+}
+
+.form-section {
+	color: #0b2a4a;
+	font-size: 15px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1.2px;
+	margin: 6px 0 16px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid #e2e8f0
+}
+
+.form-section.second {
+	margin-top: 28px
+}
+
+.field label {
+	display: block;
+	font-weight: 700;
+	font-size: 13px;
+	color: #334155;
+	margin-bottom: 7px
+}
+
+.field input {
+	width: 100%;
+	padding: 12px 14px !important;
+	border: 1.5px solid #cbd5e1 !important;
+	border-radius: 11px !important;
+	font-size: 15px !important
+}
+
+.field input:focus {
+	border-color: #1d6fb8 !important;
+	box-shadow: 0 0 0 3px rgba(29, 111, 184, .18) !important
+}
+
+.field input:disabled {
+	background: #e2e8f0 !important;
+	color: #64748b !important;
+	font-weight: 800;
+	cursor: not-allowed
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 18px 22px
+}
+
+.form-actions {
+	margin-top: 30px;
+	padding-top: 20px;
+	border-top: 1px solid #e8eef5;
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap
+}
+/* ]]> */
+</style>
+
+		<div class="page-hero">
+			<div class="hero-icon">👤</div>
+			<div>
+				<h2>Cliente</h2>
+				<p>Preencha os dados do cliente e guarde</p>
+			</div>
+		</div>
+
+		<div class="form-card">
+			<h:form>
+				<p:growl />
+
+				<div class="form-section">Identificação</div>
+				<div class="form-grid">
+					<div class="field">
+						<p:outputLabel value="N.º cliente" />
+						<p:inputText value="#{customerBean.entity.customerNumber}"
+							disabled="true" placeholder="Gerado automaticamente" />
+					</div>
+					<div class="field">
+						<p:outputLabel value="Nome completo" />
+						<p:inputText value="#{customerBean.entity.name}"
+							placeholder="Nome do cliente" />
+					</div>
+					<div class="field">
+						<p:outputLabel value="NUIT" />
+						<p:inputText value="#{customerBean.entity.nuit}"
+							placeholder="9 dígitos" maxlength="9" />
+					</div>
+				</div>
+
+				<div class="form-section second">Contactos</div>
+				<div class="form-grid">
+					<div class="field">
+						<p:outputLabel value="Telefone" />
+						<p:inputText value="#{customerBean.entity.phone}"
+							placeholder="Ex.: 84 000 0000" />
+					</div>
+					<div class="field">
+						<p:outputLabel value="Email" />
+						<p:inputText value="#{customerBean.entity.email}"
+							placeholder="cliente@email.co.mz" />
+					</div>
+					<div class="field">
+						<p:outputLabel value="Endereço" />
+						<p:inputText value="#{customerBean.entity.address}"
+							placeholder="Bairro, rua, n.º da casa" />
+					</div>
+				</div>
+
+				<div class="form-actions">
+					<p:commandButton value="Guardar" icon="pi pi-check"
+						action="#{customerBean.save}"
+						styleClass="institution-create-button" ajax="false" />
+					<p:button value="Voltar" icon="pi pi-arrow-left"
+						outcome="customers" />
+				</div>
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

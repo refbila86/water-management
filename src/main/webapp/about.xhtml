@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui"
+	template="template.xhtml">
+
+	<ui:param name="pageTitle" value="About" />
+	<ui:param name="pageSubtitle" value="Informações do sistema" />
+	<ui:param name="activePage" value="about" />
+
+	<ui:define name="content">
+		<style type="text/css">
+		/* <![CDATA[ */
+			.page-hero{background:linear-gradient(135deg,#0b2a4a,#1d6fb8);color:#fff;
+				border-radius:16px;padding:26px 28px;margin-bottom:18px;
+				display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+				box-shadow:0 8px 22px rgba(11,42,74,.28)}
+			.page-hero .hero-icon{width:64px;height:64px;border-radius:18px;flex:none;
+				background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+				display:flex;align-items:center;justify-content:center;font-size:32px}
+			.page-hero h2{margin:0;font-size:27px}
+			.page-hero p{margin:5px 0 0;color:#bfdbfe;font-size:14px}
+			.page-card{background:#fff;border-radius:16px;padding:24px 28px;
+				box-shadow:0 3px 14px rgba(15,23,42,.09)}
+			.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px}
+			.info-item .label{display:block;font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+			.info-item .value{font-size:15px;color:#0b2a4a;font-weight:600}
+			.section-title{color:#0b2a4a;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+			.section-title.mt{margin-top:24px}
+		/* ]]> */
+		</style>
+
+		<div class="page-hero">
+			<div class="hero-icon">ℹ️</div>
+			<div>
+				<h2>About — Water Management</h2>
+				<p>Sistema de gestão de abastecimento de água</p>
+			</div>
+		</div>
+
+		<div class="page-card">
+			<div class="section-title">Empresa</div>
+			<div class="info-grid">
+				<div class="info-item"><span class="label">Nome</span><div class="value">ÁGUAS MACUÁCUA</div></div>
+				<div class="info-item"><span class="label">Endereço</span><div class="value">Bairro de Phafene – Maluana | Moçambique</div></div>
+				<div class="info-item"><span class="label">NUIT</span><div class="value">101 625 974</div></div>
+				<div class="info-item"><span class="label">Contactos</span><div class="value">84 45 59 109 / 86 45 59 109</div></div>
+			</div>
+
+			<div class="section-title mt">Sistema</div>
+			<div class="info-grid">
+				<div class="info-item"><span class="label">Versão</span><div class="value">1.0.0</div></div>
+				<div class="info-item"><span class="label">Tecnologias</span><div class="value">Java 17, Spring Boot, JSF, PrimeFaces, JPA/Hibernate, MySQL, Spring Security, REST API</div></div>
+				<div class="info-item"><span class="label">Servidor</span><div class="value">Apache Tomcat externo (WAR)</div></div>
+				<div class="info-item"><span class="label">Módulos</span><div class="value">Dashboard, Clientes, Ligações, Contadores, Zonas, Tarifas, Leituras, Facturação, Pagamentos, Utilizadores</div></div>
+			</div>
+		</div>
+	</ui:define>
+</ui:composition>

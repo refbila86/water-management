@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui"
+	template="template.xhtml">
+
+	<ui:param name="pageTitle" value="Acesso negado" />
+	<ui:param name="pageSubtitle" value="Permissão insuficiente" />
+	<ui:param name="activePage" value="" />
+
+	<ui:define name="content">
+		<div class="card" style="max-width:720px;margin:40px auto;text-align:center;padding:40px 28px">
+			<div style="font-size:52px;margin-bottom:10px">🔒</div>
+			<h2 style="margin:0 0 10px;color:#0b2a4a">Acesso negado</h2>
+			<p style="color:#64748b;margin:0 0 22px">Não tem permissão para aceder a esta página.</p>
+			<h:link outcome="dashboard" value="Voltar ao dashboard"
+				style="display:inline-block;background:#1e7d32;color:#fff;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700" />
+		</div>
+	</ui:define>
+</ui:composition>

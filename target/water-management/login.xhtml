@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>SisWat — Login</title>
+	<style>
+		*{box-sizing:border-box}
+		body{font-family:'Segoe UI',Arial,sans-serif;margin:0;color:#1f2937;overflow:hidden}
+		.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;
+			background:linear-gradient(135deg,#071d33 0%,#0b3a66 55%,#1d6fb8 100%);padding:20px;position:relative}
+		.login-page::before,.login-page::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.06);animation:float 8s ease-in-out infinite}
+		.login-page::before{width:320px;height:320px;top:-80px;left:-60px}
+		.login-page::after{width:220px;height:220px;bottom:40px;right:8%;animation-delay:2s}
+		.bubble{position:absolute;border-radius:50%;background:rgba(125,211,252,.12);animation:rise 10s linear infinite}
+		.b1{width:90px;height:90px;left:10%;bottom:-120px;animation-duration:11s}
+		.b2{width:50px;height:50px;left:25%;bottom:-120px;animation-duration:8s;animation-delay:2s}
+		.b3{width:70px;height:70px;right:18%;bottom:-120px;animation-duration:12s;animation-delay:1s}
+		.b4{width:35px;height:35px;right:30%;bottom:-120px;animation-duration:7s;animation-delay:3s}
+		.login-shell{display:flex;width:880px;max-width:100%;background:#fff;border-radius:18px;
+			overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;z-index:2;
+			animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both}
+		.login-brand{flex:1.1;color:#fff;padding:44px 38px;
+			background:linear-gradient(160deg,rgba(29,111,184,.25),rgba(7,29,51,.15)),
+			           linear-gradient(160deg,#0b3a66,#071d33);position:relative;overflow:hidden}
+		.login-brand::after{content:'';position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+		.login-logo{font-size:52px;line-height:1;display:inline-block;animation:drop 2.4s ease-in-out infinite;transform-origin:center}
+		.login-brand h1{margin:16px 0 4px;font-size:34px;letter-spacing:2px}
+		.login-subtitle{margin:0;color:#7dd3fc;font-weight:700;letter-spacing:3px;
+			text-transform:uppercase;font-size:13px}
+		.login-address{color:#bfdbfe;font-size:14px;margin-top:18px}
+		.login-features{display:flex;flex-direction:column;gap:10px;margin-top:34px}
+		.login-features span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+			border-radius:10px;padding:10px 14px;font-size:14px;animation:fadeUp .7s ease both}
+		.login-features span:nth-child(1){animation-delay:.2s}
+		.login-features span:nth-child(2){animation-delay:.35s}
+		.login-features span:nth-child(3){animation-delay:.5s}
+		.login-form-box{flex:1;padding:44px 40px;animation:fadeUp .8s ease .15s both}
+		.login-form-box h2{margin:0;color:#0b2a4a;font-size:26px}
+		.login-hint{color:#64748b;margin:8px 0 24px}
+		.login-form-box label{display:block;font-weight:700;font-size:13px;color:#334155;margin:16px 0 6px}
+		.login-form-box input[type=text],.login-form-box input[type=password]{
+			width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:10px;
+			font-size:15px;outline:none;transition:all .2s ease}
+		.login-form-box input:focus{border-color:#1d6fb8;box-shadow:0 0 0 4px rgba(29,111,184,.14);transform:translateY(-1px)}
+		.login-button{width:100%;margin-top:26px;padding:13px;border:0;border-radius:10px;cursor:pointer;
+			background:linear-gradient(90deg,#1e7d32,#22a447);color:#fff;font-size:16px;font-weight:800;
+			transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;box-shadow:0 8px 18px rgba(30,125,50,.25)}
+		.login-button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 12px 24px rgba(30,125,50,.30)}
+		.login-button:active{transform:translateY(0)}
+		.alert{border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:8px;animation:fadeUp .4s ease both}
+		.alert-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+		.alert-success{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+		.login-footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px}
+		@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+		@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+		@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+		@keyframes rise{0%{transform:translateY(0) scale(.9);opacity:0}10%{opacity:1}100%{transform:translateY(-120vh) scale(1.15);opacity:0}}
+		@keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+		@media(max-width:760px){.login-shell{flex-direction:column}.login-brand{padding:30px}body{overflow:auto}}
+	</style>
+</h:head>
+<h:body styleClass="login-page">
+	<div class="bubble b1"></div>
+	<div class="bubble b2"></div>
+	<div class="bubble b3"></div>
+	<div class="bubble b4"></div>
+	<div class="login-shell">
+		<div class="login-brand">
+			<div class="login-logo">💧</div>
+			<h1>SisWat</h1>
+			<p class="login-subtitle">Water Management</p>
+			<p class="login-address">Bairro de Phafene – Maluana | Moçambique</p>
+			<div class="login-features">
+				<span>💧 Clientes e ligações</span>
+				<span>📊 Leituras e facturação</span>
+				<span>💰 Pagamentos e dívida</span>
+			</div>
+		</div>
+
+		<div class="login-form-box">
+			<h2>Bem-vindo</h2>
+			<p class="login-hint">Entre com as suas credenciais para continuar.</p>
+
+			<h:panelGroup rendered="#{param.error != null}">
+				<div class="alert alert-error">Utilizador ou senha inválidos. Tente novamente.</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{param.logout != null}">
+				<div class="alert alert-success">Sessão terminada com sucesso.</div>
+			</h:panelGroup>
+
+			<form action="#{request.contextPath}/login" method="post">
+				<input type="hidden" name="#{_csrf.parameterName}" value="#{_csrf.token}" />
+
+				<label for="username">Utilizador</label>
+				<input id="username" type="text" name="username"
+					placeholder="Ex.: admin" autocomplete="username" autofocus="autofocus" />
+
+				<label for="password">Senha</label>
+				<input id="password" type="password" name="password"
+					placeholder="••••••••" autocomplete="current-password" />
+
+				<button type="submit" class="login-button">Entrar</button>
+			</form>
+
+			<p class="login-footer">SisWat — Water Management © 2026</p>
+		</div>
+	</div>
+</h:body>
+</html>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui"
+	template="template.xhtml">
+
+	<ui:param name="pageTitle" value="Pagamentos" />
+	<ui:param name="pageSubtitle" value="Receber pagamento" />
+	<ui:param name="activePage" value="payments" />
+
+	<ui:define name="content">
+		<style type="text/css">
+		/* <![CDATA[ */
+			.page-hero{background:linear-gradient(135deg,#0b2a4a,#1d6fb8);color:#fff;
+				border-radius:16px;padding:26px 28px;margin-bottom:18px;
+				display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+				box-shadow:0 8px 22px rgba(11,42,74,.28)}
+			.page-hero .hero-icon{width:64px;height:64px;border-radius:18px;flex:none;
+				background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+				display:flex;align-items:center;justify-content:center;font-size:32px}
+			.page-hero h2{margin:0;font-size:27px}
+			.page-hero p{margin:5px 0 0;color:#bfdbfe;font-size:14px}
+			.form-card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 3px 14px rgba(15,23,42,.09)}
+			.form-section{color:#0b2a4a;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin:6px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+			.field label,.field .ui-outputlabel{display:block;font-weight:700;font-size:13px;color:#334155;margin-bottom:7px}
+			.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 22px}
+			.form-actions{margin-top:28px;padding-top:20px;border-top:1px solid #e8eef5;display:flex;gap:12px;flex-wrap:wrap}
+			.ui-inputfield,.ui-selectonemenu{width:100%}
+			.info-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-top:16px}
+			.info-box strong{color:#0b2a4a}
+			.nice-table th{background:#0b2a4a !important;color:#fff !important;border:0 !important;padding:10px 10px !important;font-size:12px}
+			.nice-table td{padding:10px !important;border-color:#e8eef5 !important;font-size:13.5px}
+		/* ]]> */
+		</style>
+
+		<div class="page-hero">
+			<div class="hero-icon">💰</div>
+			<div>
+				<h2>Receber pagamento</h2>
+				<p>O valor é distribuído automaticamente pelas facturas mais antigas da ligação</p>
+			</div>
+		</div>
+
+		<div class="form-card">
+			<h:form id="payForm">
+				<p:growl />
+				<div class="form-section">Dados do pagamento</div>
+				<div class="form-grid">
+					<div class="field">
+						<p:outputLabel value="Ligação" />
+						<p:selectOneMenu value="#{paymentBean.connectionId}" filter="true" filterMatchMode="contains">
+							<f:selectItem itemLabel="Seleccione" itemValue="#{null}" />
+							<f:selectItems value="#{paymentBean.connections}" var="c" itemLabel="#{c.connectionNumber} - #{c.customer.name}" itemValue="#{c.id}" />
+							<p:ajax listener="#{paymentBean.onConnectionChange}" update="contractBox unpaidBox" />
+						</p:selectOneMenu>
+					</div>
+					<div class="field">
+						<p:outputLabel value="N.º Contrato" />
+						<h:panelGroup id="contractBox" layout="block">
+							<p:inputText value="#{paymentBean.selectedContractNumber}" readonly="true" placeholder="Seleccione a ligação" />
+						</h:panelGroup>
+					</div>
+					<div class="field">
+						<p:outputLabel value="Valor (MT)" />
+						<p:inputText value="#{paymentBean.amount}" />
+					</div>
+					<div class="field">
+						<p:outputLabel value="Método" />
+						<p:selectOneMenu value="#{paymentBean.method}">
+							<f:selectItems value="#{paymentBean.methods}" />
+						</p:selectOneMenu>
+					</div>
+					<div class="field">
+						<p:outputLabel value="Referência" />
+						<p:inputText value="#{paymentBean.reference}" />
+					</div>
+				</div>
+
+				<h:panelGroup id="unpaidBox" layout="block" style="margin-top:20px">
+					<div class="form-section">Meses / facturas em dívida</div>
+					<h:panelGroup rendered="#{empty paymentBean.unpaidInvoices}">
+						<div class="info-box">Seleccione uma ligação para ver as facturas em dívida (meses a pagar).</div>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty paymentBean.unpaidInvoices}">
+						<p:dataTable value="#{paymentBean.unpaidInvoices}" var="inv" styleClass="nice-table" emptyMessage="Sem facturas em dívida">
+							<p:column headerText="N.º Factura" style="width:110px">#{inv.invoiceNumber}</p:column>
+							<p:column headerText="Mês a pagar">#{inv.monthName}/#{inv.year}</p:column>
+							<p:column headerText="Vencimento" style="width:130px">#{inv.dueDate}</p:column>
+							<p:column headerText="Total" style="width:130px"><h:outputText value="#{inv.totalAmount}"><f:convertNumber pattern="#,##0.00 MT"/></h:outputText></p:column>
+							<p:column headerText="Saldo" style="width:130px"><h:outputText value="#{inv.balance}"><f:convertNumber pattern="#,##0.00 MT"/></h:outputText></p:column>
+							<p:column headerText="Estado" style="width:130px">#{inv.status}</p:column>
+						</p:dataTable>
+					</h:panelGroup>
+				</h:panelGroup>
+
+				<div class="form-actions">
+					<p:commandButton value="Confirmar" icon="pi pi-check" action="#{paymentBean.receive}"
+						styleClass="institution-create-button" ajax="false" />
+					<p:button value="Voltar" icon="pi pi-arrow-left" outcome="payments" />
+				</div>
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>
